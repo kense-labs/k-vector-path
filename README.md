@@ -1,6 +1,6 @@
 # k-vector-path
 
-K1441 · 矢量路径操作 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1441 · 矢量路径操作 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 矢量路径构建器，支持 move_to/line_to/close_path 增量记录并维护精确包围盒，拒绝越界坐标与满载溢出。
 
@@ -11,7 +11,7 @@ K1441 · 矢量路径操作 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import vector_path;`：
 
 ```sh
-k add kense-labs/k-vector-path --version "^0.1.0"
+k add kense-labs/k-vector-path --version "^0.1.1"
 k lock
 k audit
 ```
