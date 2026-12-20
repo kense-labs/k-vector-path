@@ -1,7 +1,7 @@
 namespace vector_path;
 
 import std;
-import .internal.core;
+import .internal.vector_path_core;
 
 struct PathBuilder {
     count:     i64  = 0,
@@ -42,7 +42,7 @@ fn move_to(p: PathBuilder&, x: i64, y: i64) -> PathOpResult {
     p.cur_y = y;
     p.closed = false;
     p.count += 1;
-    core::update_bounds(p.min_x, p.min_y, p.max_x, p.max_y, p.has_point, x, y);
+    vector_path_core::update_bounds(p.min_x, p.min_y, p.max_x, p.max_y, p.has_point, x, y);
     return PathOpResult { ok: true, rc: 0, bbox_w: p.max_x - p.min_x, bbox_h: p.max_y - p.min_y, count: p.count };
 }
 

@@ -1,4 +1,4 @@
-namespace core;
+namespace vector_path_core;
 
 import std;
 
