@@ -14,5 +14,9 @@ fn main() {
     var p2 = vector_path::PathBuilder { capacity: 1, .. };
     assert(vector_path::move_to(p2, 0, 0).ok);
     assert(!vector_path::move_to(p2, 1, 1).ok);
+    assert(vector_path::path_diagnostic(0) == "ok");
+    assert(vector_path::path_diagnostic(1) == "coordinate_out_of_bounds");
+    assert(vector_path::path_diagnostic(2) == "path_capacity_exceeded");
+    assert(vector_path::path_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
