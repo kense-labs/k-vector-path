@@ -2,7 +2,7 @@ namespace vector_path_core;
 
 import std;
 
-fn update_bounds(min_x: i64&, min_y: i64&, max_x: i64&, max_y: i64&, has_pt: bool&, x: i64, y: i64) {
+inline fn update_bounds(min_x: i64&, min_y: i64&, max_x: i64&, max_y: i64&, has_pt: bool&, x: i64, y: i64) {
     if !has_pt {
         min_x = x;
         max_x = x;

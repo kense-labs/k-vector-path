@@ -24,14 +24,14 @@ struct PathOpResult {
     count:  i64  = 0,
 }
 
-fn path_diagnostic(rc: i64) -> const u8[:] {
+inline fn path_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "coordinate_out_of_bounds"; }
     if rc == 2 { return "path_capacity_exceeded"; }
     return "unknown_error";
 }
 
-fn move_to(p: PathBuilder&, x: i64, y: i64) -> PathOpResult {
+inline fn move_to(p: PathBuilder&, x: i64, y: i64) -> PathOpResult {
     if abs(x) > 100000 || abs(y) > 100000 {
         return PathOpResult { ok: false, rc: 1, .. };
     }
@@ -46,6 +46,6 @@ fn move_to(p: PathBuilder&, x: i64, y: i64) -> PathOpResult {
     return PathOpResult { ok: true, rc: 0, bbox_w: p.max_x - p.min_x, bbox_h: p.max_y - p.min_y, count: p.count };
 }
 
-fn line_to(p: PathBuilder&, x: i64, y: i64) -> PathOpResult {
+inline fn line_to(p: PathBuilder&, x: i64, y: i64) -> PathOpResult {
     return move_to(p, x, y);
 }
